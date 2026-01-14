@@ -10,7 +10,37 @@
 mod_landing_page_ui <- function(id) {
   ns <- NS(id)
   tagList(
-
+      bslib::layout_columns(
+          row_heights = c(3,6,3),
+          col_widths = c(3,6,3),
+          shiny::column(12),
+          shiny::column(12,
+                        shiny::tagList(
+                          bslib::card(
+                              style = "margin-top: 70px;",
+                              bslib::card_header(shiny::h3(shiny::tags$b("Welcome to the MRIQC")),),
+                              bslib::card_body(
+                                  shiny::tagList(
+                                      shiny::tags$h5("This tool allows you to visualize acquired MRI data vs
+                                      all data collected in the NNF Center for Basic Metabolic Research from October 2025 to December 2025
+                                      (399 data points) or Institute of Metabolic Science from
+                                      University of Cambridge (3,274 data points)"),
+                                      shinyWidgets::actionBttn(
+                                          inputId = ns("start"),
+                                          label = "Begin",style = "jelly"
+                                      ),
+                                      shiny::h6("This work was developed at the ",
+                                                shiny::tags$a("NNF Center for Basic Metabolic Research",
+                                                                                                href = "https://cbmr.ku.dk/"),
+                                                ". For feedback please contact ",
+                                                shiny::tags$a("Morten Dall",
+                                                              href = "mailto:dall@sund.ku.dk"))
+                                  )
+                              ),align = "center"
+                          )
+                        )),
+          shiny::column(12)
+      )
   )
 }
 
@@ -20,6 +50,17 @@ mod_landing_page_ui <- function(id) {
 mod_landing_page_server <- function(id, parentsession){
   moduleServer(id, function(input, output, session){
     ns <- session$ns
+
+
+    shiny::observeEvent(
+        input$start,{
+            shiny::updateTabsetPanel(
+                session = parentsession,
+                inputId = "inTabset",
+                selected = "mri"
+            )
+        }
+    )
 
   })
 }
