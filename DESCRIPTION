@@ -1,0 +1,40 @@
+Package: MRIQC
+Title: An Amazing Shiny App
+Version: 0.0.0.9000
+Authors@R: 
+    person(given = "firstname",
+           family = "lastname",
+           role = c("aut", "cre"),
+           email = "your@email.com")
+Description: What the package does (one paragraph).
+License: What license is it under?
+Imports: 
+    arrow,
+    config,
+    golem,
+    shiny,
+    attachment, 
+    bslib, 
+    config, 
+    desc, 
+    devtools, 
+    dplyr, 
+    fs, 
+    ggplot2,
+    golem,
+    here, 
+    httpuv, 
+    purrr, 
+    readxl, 
+    rhub, 
+    rsconnect, 
+    rstudioapi, 
+    shiny, 
+    stringr, 
+    usethis
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.3
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
