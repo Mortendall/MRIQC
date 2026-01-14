@@ -11,7 +11,7 @@ app_ui <- function(request) {
     # Your application UI logic
     bslib::page_navbar(id = "inTabset",
                        theme = bslib::bs_theme(version= 5,
-                                               bootswatch = "zephyr"),
+                                               bootswatch = "pulse"),
                        bslib::nav_panel(title = "Home",
                                         mod_landing_page_ui("landing_page_1"),
                                         value = "Home"

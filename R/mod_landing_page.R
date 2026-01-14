@@ -27,14 +27,20 @@ mod_landing_page_ui <- function(id) {
                                       University of Cambridge (3,274 data points)"),
                                       shinyWidgets::actionBttn(
                                           inputId = ns("start"),
-                                          label = "Begin",style = "jelly"
+                                          label = "Begin",
+                                          style = "jelly"
                                       ),
                                       shiny::h6("This work was developed at the ",
                                                 shiny::tags$a("NNF Center for Basic Metabolic Research",
                                                                                                 href = "https://cbmr.ku.dk/"),
                                                 ". For feedback please contact ",
                                                 shiny::tags$a("Morten Dall",
-                                                              href = "mailto:dall@sund.ku.dk"))
+                                                              href = "mailto:dall@sund.ku.dk"),
+                                                ". Data provided by Disease Model Core,
+                                                Institute of Metabolic Science,
+                                                University of Cambridge.",
+                                                shiny::tags$a("(link)",
+                                                              href = "https://www.mrl.ims.cam.ac.uk/our-core-facilities/disease-model-core-dmc"))
                                   )
                               ),align = "center"
                           )
@@ -50,6 +56,7 @@ mod_landing_page_ui <- function(id) {
 mod_landing_page_server <- function(id, parentsession){
   moduleServer(id, function(input, output, session){
     ns <- session$ns
+
 
 
     shiny::observeEvent(

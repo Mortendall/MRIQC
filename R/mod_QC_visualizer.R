@@ -10,60 +10,59 @@
 mod_QC_visualizer_ui <- function(id) {
   ns <- NS(id)
   tagList(
-      bslib::layout_columns(
-            shiny::column(12,
+      bslib::layout_column_wrap(width = 1/2,
                           bslib::card(
                             bslib::card_header(
-                                "Upload data"
+                                shiny::h4("Upload data"),align = "center"
                             ),
                             bslib::card_body(
                                 shiny::tagList(
-                                    shiny::downloadButton(
-                                        outputId = ns("template"),
-                                        label = "Download template",
-                                        style = "width:50%"
-
-                                    ),
                                     shiny::fileInput(
                                         inputId = ns("uploadfile"),
-                                        label = "upload a filled out template",
+                                        label = "upload an exported xlsx sheet. It is important
+                                        you keep all the original columns in it",
                                         multiple = F,
-                                        accept = ".xlsx"
+                                        accept = c(".xlsx", ".XLSX")
                                     ),
-                                    shiny::uiOutput(
-                                        outputId = ns("data_success")
+                                    shiny::radioButtons(
+                                        inputId = ns("dataset"),
+                                        choices = c("CBMR","Cambridge"),
+                                        selected = "CBMR",
+                                        label = "Select what dataset to use for background"
                                     )
                                 )
                             )
                         ),
                           bslib::card(
                               bslib::card_header(
-                                  "(Fat+Lean)/BW vs. BW"),
+                                  shiny::h4("(Fat+Lean)/BW vs. BW")),
                               bslib::card_body(
-                                  shiny::uiOutput(
-                                      outputId = ns("fat")
+                                  plotly::plotlyOutput(
+                                      outputId = ns("fat_lean_bw")
                                   )
-                              )
-                          )),
-            shiny::column(12,
+                              ),
+                              align = "center"
+                          ),
                           bslib::card(
                               bslib::card_header
-                              ("Lean vs BW"),
+                              (shiny::h4("Lean vs BW")),
                               bslib::card_body(
-                                  shiny::uiOutput(
-                                      outputId = ns("comparison")
+                                  plotly::plotlyOutput(
+                                      outputId = ns("lean")
                                   )
-                              )
+                              ),
+                              align = "center"
                           ),bslib::card(
                               bslib::card_header(
-                                  "Fat vs BW"
+                                  shiny::h4("Fat vs BW")
                               ),
                               bslib::card_body(
-                                  shiny::uiOutput(
+                                  plotly::plotlyOutput(
                                       outputId = ns("fat")
                                   )
-                              )
-                          )))
+                              ),
+                              align = "center"
+                          ))
 
   )
 }
@@ -75,11 +74,176 @@ mod_QC_visualizer_server <- function(id, parentsession, dataobject){
   moduleServer(id, function(input, output, session){
     ns <- session$ns
 
+    #####Upload xlsx file with data####
+    shiny::observeEvent(
+        input$uploadfile,{
+            ext <- tools::file_ext(input$uploadfile)
+            ext <- tolower(ext)
+            req(file)
+            validate(need(ext == "xlsx",
+                          "Please upload an xlsx file"))
+            raw_data <- readxl::read_xlsx(input$uploadfile$datapath)
+
+            if (all(
+                c(
+                    "RecNumber",
+                    "Label",
+                    "Fat",
+                    "Lean",
+                    "FreeWater",
+                    "TotalWater",
+                    "TimeDateDura",
+                    "Accumulation",
+                    "Weight",
+                    "Comments"
+                ) %in% colnames(raw_data)
+            )) {
+
+
+                raw_data <- raw_data |>
+                    dplyr::mutate(`(Fat+Lean)/BW`= (Fat+Lean)/Weight)
+                dataobject$user_data <- raw_data
+                shiny::showNotification("Data succesfully uploaded")
+            }
+            else{
+                shinyWidgets::sendSweetAlert(
+                    title = "Error in upload",
+                    text = "Uploaded file has wrong headers - are you sure you
+                    uploaded the right file?",
+                    type = "error"
+                )
+            }
+        }
+    )
+
+    #####(fat+lean)/BW plot####
+
+    output$fat_lean_bw <- plotly::renderPlotly({
+        req(dataobject$user_data)
+
+    #assemble dataset
+    user_data <- dataobject$user_data|>
+        dplyr::mutate(user_data = "user_data")
+    if(input$dataset == "CBMR"){
+        background_data <- dataobject$cbmr |>
+            dplyr::mutate(user_data = "background")
+
+    }
+    else{
+        background_data <- dataobject$cambridge|>
+            dplyr::mutate(user_data = "background")
+    }
+
+    plotting_data <- dplyr::bind_rows(
+        background_data,
+        user_data)
+
+    plotly::plot_ly(
+        data = plotting_data,
+        x = ~Weight,
+        y = ~ `(Fat+Lean)/BW`,
+        color = ~user_data,
+        colors = c("grey", "black"),
+        text  =~Label,
+        type = "scatter",
+        mode = "markers",
+        hovertemplate = paste('Label: <b>%{text}</b>',
+                                               '<br>(Fat+Lean)/BW %{y}<br>',
+                                               'BW: %{x}',
+                                               '<extra></extra>')) |>
+        plotly::layout(title = "(Fat+Lean)/BW",
+                       xaxis = list(title = "Body Weight"),
+                       yaxis = list(title = "(Fat+Lean)/BW"),
+                       showlegend = F
+        )
+    })
+
+    #####fatplot####
+
+    output$fat<- plotly::renderPlotly({
+        req(dataobject$user_data)
+
+        #assemble dataset
+        user_data <- dataobject$user_data|>
+            dplyr::mutate(user_data = "user_data")
+        if(input$dataset == "CBMR"){
+            background_data <- dataobject$cbmr |>
+                dplyr::mutate(user_data = "background")
+
+        }
+        else{
+            background_data <- dataobject$cambridge|>
+                dplyr::mutate(user_data = "background")
+        }
+
+        plotting_data <- dplyr::bind_rows(
+            background_data,
+            user_data)
+
+        plotly::plot_ly(
+            data = plotting_data,
+            x = ~Weight,
+            y = ~ Fat,
+            color = ~user_data,
+            colors = c("grey", "black"),
+            text  =~Label,
+            type = "scatter",
+            mode = "markers",
+            hovertemplate = paste('Label: <b>%{text}</b>',
+                                  '<br>Fat %{y}<br>',
+                                  'BW: %{x}',
+                                  '<extra></extra>')) |>
+            plotly::layout(title = "Fat vs BW",
+                           xaxis = list(title = "Body Weight"),
+                           yaxis = list(title = "Fat"),
+                           showlegend = F
+            )
+    })
+
+    #####lean plot####
+
+    output$lean <- plotly::renderPlotly({
+        req(dataobject$user_data)
+
+        #assemble dataset
+        user_data <- dataobject$user_data|>
+            dplyr::mutate(user_data = "user_data")
+        if(input$dataset == "CBMR"){
+            background_data <- dataobject$cbmr |>
+                dplyr::mutate(user_data = "background")
+
+        }
+        else{
+            background_data <- dataobject$cambridge|>
+                dplyr::mutate(user_data = "background")
+        }
+
+        plotting_data <- dplyr::bind_rows(
+            background_data,
+            user_data)
+
+        plotly::plot_ly(
+            data = plotting_data,
+            x = ~Weight,
+            y = ~ Lean,
+            color = ~user_data,
+            colors = c("grey", "black"),
+            text  =~Label,
+            type = "scatter",
+            mode = "markers",
+            hovertemplate = paste('Label: <b>%{text}</b>',
+                                  '<br>Lean %{y}<br>',
+                                  'BW: %{x}',
+                                  '<extra></extra>')) |>
+            plotly::layout(title = "Lean vs BW",
+                           xaxis = list(title = "Body Weight"),
+                           yaxis = list(title = "Lean vs BW"),
+                           showlegend = F
+            )
+    })
+
+
+
   })
 }
 
-## To be copied in the UI
-# mod_QC_visualizer_ui("QC_visualizer_1")
-
-## To be copied in the server
-# mod_QC_visualizer_server("QC_visualizer_1")
