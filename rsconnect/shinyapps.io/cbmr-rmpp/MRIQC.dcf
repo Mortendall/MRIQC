@@ -1,0 +1,10 @@
+name: MRIQC
+title: MRIQC
+username: cbmr-rmpp
+account: cbmr-rmpp
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 16471606
+bundleId: 11474647
+url: https://cbmr-rmpp.shinyapps.io/MRIQC/
+version: 1

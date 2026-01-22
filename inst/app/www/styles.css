@@ -1,0 +1,16 @@
+/* Change accordion title font size */
+.accordion-button .accordion-item .accordion-button{
+  font-size: 20px !important;
+  font-weight: 600;
+  color: #003366;
+}
+
+/* Change background when expanded */
+.accordion-button:not(.collapsed) {
+  background-color: #eef5ff;
+}
+
+.accordion-body {
+  font-size: 14px;
+  line-height: 1.4;
+}

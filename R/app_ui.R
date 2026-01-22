@@ -8,10 +8,12 @@ app_ui <- function(request) {
   tagList(
     # Leave this function for adding external resources
     golem_add_external_resources(),
+
     # Your application UI logic
     bslib::page_navbar(id = "inTabset",
                        theme = bslib::bs_theme(version= 5,
-                                               bootswatch = "pulse"),
+                                               bootswatch = "pulse")
+                           ,
                        bslib::nav_panel(title = "Home",
                                         mod_landing_page_ui("landing_page_1"),
                                         value = "Home"
@@ -38,12 +40,15 @@ golem_add_external_resources <- function() {
     app_sys("app/www")
   )
 
+
   tags$head(
-    favicon(),
+    favicon(ext = "png"),
     bundle_resources(
       path = app_sys("app/www"),
       app_title = "MRIQC"
-    )
+    ),
+
+    tags$link(rel = "stylesheet",  href = "www/styles.css"),
     # Add here other external resources
     # for example, you can add shinyalert::useShinyalert()
   )

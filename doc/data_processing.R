@@ -11,8 +11,10 @@ library(tidyverse)
 
 #data_files <- fs::dir_ls(here::here("data-raw/Excel_files_byDec25/"), recurse = T)
 
+
  data_files_list <- purrr::map(xlsx_files$file_path,
                                ~readxl::read_xlsx(.))
+ data_files_list_mod <- purrr::map(data_files_list,~dplyr::mutate(ID = names(.)))
 
 data_files_long <- dplyr::bind_rows(data_files_list)
 

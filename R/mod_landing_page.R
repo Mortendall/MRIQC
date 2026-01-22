@@ -18,10 +18,11 @@ mod_landing_page_ui <- function(id) {
                         shiny::tagList(
                           bslib::card(
                               style = "margin-top: 70px;",
-                              bslib::card_header(shiny::h3(shiny::tags$b("Welcome to the MRIQC")),),
+                              bslib::card_header(shiny::h3(shiny::tags$b("Welcome to the MRIQC")),
+                                                 align = "center"),
                               bslib::card_body(
                                   shiny::tagList(
-                                      shiny::tags$h5("This tool allows you to visualize acquired MRI data vs
+                                      shiny::tags$h6("This tool allows you to visualize acquired MRI data vs
                                       all data collected in the NNF Center for Basic Metabolic Research from October 2025 to December 2025
                                       (399 data points) or Institute of Metabolic Science from
                                       University of Cambridge (3,274 data points)"),
@@ -34,17 +35,32 @@ mod_landing_page_ui <- function(id) {
                                                 shiny::tags$a("NNF Center for Basic Metabolic Research",
                                                                                                 href = "https://cbmr.ku.dk/"),
                                                 ". For feedback please contact ",
-                                                shiny::tags$a("Morten Dall",
+                                                shiny::tags$a("Morten Dall.",
                                                               href = "mailto:dall@sund.ku.dk"),
-                                                ". Data provided by Disease Model Core,
-                                                Institute of Metabolic Science,
-                                                University of Cambridge.",
-                                                shiny::tags$a("(link)",
-                                                              href = "https://www.mrl.ims.cam.ac.uk/our-core-facilities/disease-model-core-dmc"))
-                                  )
+                                                shiny::tags$br(),shiny::tags$br(),
+                                                "Data and calculations provided by Daniel Hart
+                                                and Hannah Mannering, ",
+                                                shiny::tags$a("Disease Model Core, ",
+                                                              href = "https://www.mrl.ims.cam.ac.uk/our-core-facilities/disease-model-core-dmc")
+                                  ,"Institute of Metabolic Science,
+                                                University of Cambridge.")
+
                               ),align = "center"
+                          ),
+                          bslib::accordion(
+                              bslib::accordion_panel(
+                                title = "Funding",
+                                shiny::tagList(
+                                    shiny::h6("The Novo Nordisk Foundation Center for Basic Metabolic Research is an independent research center at the
+                                                     University of Copenhagen, partially funded by an unrestricted donation from the Novo Nordisk Foundation NNF23SA0084103"),
+                                    shiny::tags$br(),
+                                    shiny::h6("The Disease Model Core of Cambridge University is funded by Medical Research Council (MRC) and Wellcome")
+
+                                ),align = "center"
+                              ),open = FALSE,
+
                           )
-                        )),
+                        ))),
           shiny::column(12)
       )
   )
