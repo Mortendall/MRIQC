@@ -5,6 +5,6 @@ account: cbmr-rmpp
 server: shinyapps.io
 hostUrl: https://api.shinyapps.io/v1
 appId: 16471606
-bundleId: 11474647
+bundleId: 11483845
 url: https://cbmr-rmpp.shinyapps.io/MRIQC/
 version: 1

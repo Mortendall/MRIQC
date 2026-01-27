@@ -84,7 +84,6 @@ mod_landing_page_server <- function(id, parentsession){
             )
         }
     )
-
   })
 }
 

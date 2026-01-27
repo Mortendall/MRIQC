@@ -24,11 +24,16 @@ mod_QC_visualizer_ui <- function(id) {
                                         multiple = F,
                                         accept = c(".xlsx", ".XLSX")
                                     ),
+                                    shiny::actionButton(
+                                        inputId = ns("sample"),
+                                        label = "Load test data",
+                                        width = "50%"
+                                    ),
                                     shiny::radioButtons(
                                         inputId = ns("dataset"),
                                         choices = c("CBMR","Cambridge"),
                                         selected = "CBMR",
-                                        label = "Select what dataset to use for background"
+                                        label = "Select background dataset"
                                     )
                                 )
                             )
@@ -113,6 +118,15 @@ mod_QC_visualizer_server <- function(id, parentsession, dataobject){
                     type = "error"
                 )
             }
+        }
+    )
+
+    #####Load sample data####
+
+    shiny::observeEvent(
+        input$sample,{
+            dataobject$user_data <- readRDS(here::here("data/sample_data.rds"))|>
+                dplyr::mutate(`(Fat+Lean)/BW`= (Fat+Lean)/Weight)
         }
     )
 
