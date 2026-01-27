@@ -1,13 +1,13 @@
 Package: MRIQC
-Title: An Amazing Shiny App
+Title: A MRI QC visualization tool
 Version: 0.0.0.9000
 Authors@R: 
-    person(given = "firstname",
-           family = "lastname",
+    person(given = "Morten",
+           family = "Dall",
            role = c("aut", "cre"),
-           email = "your@email.com")
-Description: What the package does (one paragraph).
-License: What license is it under?
+           email = "dall@sund.ku.dk")
+Description: Visualize MRI data obtained through EchoMRI-100H
+License: MIT license
 Imports: 
     arrow,
     config,
