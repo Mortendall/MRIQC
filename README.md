@@ -33,7 +33,7 @@ this information is absent, it is difficult to assess data fidelity.
 
 Consider the fat mass distribution in this cohort
 
-    ![Fat mass vs. body weight for a sample cohort](data/Fat_BW.png)
+    ![Fat mass vs. body weight for a sample cohort](doc/Fat_BW.png)
 
 In isolation data may look reasonable, but plotted against the
 background data, it becomes apparent this cohort have low fat mass
