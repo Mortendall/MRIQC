@@ -31,11 +31,9 @@ this information is absent, it is difficult to assess data fidelity.
 
 ## Example
 
-Consider the fat mass distribution in this cohort
-
-    ![Fat mass vs. body weight for a sample cohort](doc/Fat_BW.png)
-
-In isolation data may look reasonable, but plotted against the
-background data, it becomes apparent this cohort have low fat mass
-compared to the background population. This may represent biology, but
-could also represent difficulties with the machine.
+Consider the fat mass distribution in this cohort ![Fat mass vs. body
+weight for a sample cohort](doc/Fat_BW.png) In isolation data may look
+reasonable, but plotted against the background data, it becomes apparent
+this cohort have low fat mass compared to the background population.
+This may represent biology, but could also represent difficulties with
+the machine.
