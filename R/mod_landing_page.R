@@ -54,12 +54,25 @@ mod_landing_page_ui <- function(id) {
                                     shiny::h6("The Novo Nordisk Foundation Center for Basic Metabolic Research is an independent research center at the
                                                      University of Copenhagen, partially funded by an unrestricted donation from the Novo Nordisk Foundation NNF23SA0084103"),
                                     shiny::tags$br(),
-                                    shiny::h6("The Disease Model Core of Cambridge University is funded by Medical Research Council (MRC) and Wellcome")
+                                    shiny::h6("The Disease Model Core of Cambridge University is funded by Medical Research Council (MRC, MC_UU_00039, MC_UU_00014)
+                                              and the Wellcome Trust (226800/Z/22/Z, 208363/Z/17/Z)")
 
                                 ),align = "center"
                               ),open = FALSE,
 
-                          )
+                          ),
+                          shiny::img(src = "www/CBMR + KU MINI LOGO_RED.png"),
+                          shiny::img(src = "www/DMC logo.jpg",
+                                     height = "50%",
+                                     width = "50%"),
+                          shiny::img(src = "www/IMS-MRL_logo_2024.jpg"),
+                          shiny::img(src = "www/IMES new logo.jpeg.jpg"),
+                          shiny::img(src  ="www/MRC_MDU_Cambridge_RGB.png"),
+                          shiny::img(src = "www/NNF.png"),
+                          shiny::img(src = "www/wellcome-logo-black (1).png",
+                                     width = "50%",
+                                     height = "50%")
+
                         ))),
           shiny::column(12)
       )

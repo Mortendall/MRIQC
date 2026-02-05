@@ -7,3 +7,4 @@ data-raw/
 tests/
 renv/
 data/
+inst/app/www
