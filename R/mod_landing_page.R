@@ -24,7 +24,7 @@ mod_landing_page_ui <- function(id) {
                                   shiny::tagList(
                                       shiny::tags$h6("This tool allows you to visualize acquired MRI data vs
                                       all data collected in the NNF Center for Basic Metabolic Research from October 2025 to December 2025
-                                      (399 data points) or Institute of Metabolic Science from
+                                      (700 data points) or Institute of Metabolic Science from
                                       University of Cambridge (3,274 data points)"),
                                       shinyWidgets::actionBttn(
                                           inputId = ns("start"),
@@ -43,7 +43,8 @@ mod_landing_page_ui <- function(id) {
                                                 shiny::tags$a("Disease Model Core, ",
                                                               href = "https://www.mrl.ims.cam.ac.uk/our-core-facilities/disease-model-core-dmc")
                                   ,"Institute of Metabolic Science,
-                                                University of Cambridge.")
+                                                University of Cambridge.
+                                  Current version 1.0.1  (13th of March 2026)")
 
                               ),align = "center"
                           ),

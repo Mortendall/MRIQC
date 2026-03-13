@@ -14,12 +14,22 @@ library(tidyverse)
 
  data_files_list <- purrr::map(xlsx_files$file_path,
                                ~readxl::read_xlsx(.))
- data_files_list_mod <- purrr::map(data_files_list,~dplyr::mutate(ID = names(.)))
+ data_files_list_mod <- purrr::map2(data_files_list,
+                                    names(data_files_list),
+                                   ~dplyr::mutate(.x, ID = .y))
 
 data_files_long <- dplyr::bind_rows(data_files_list)
 
+#some users forgot comma - attempt to fix
 data_files_modified <- data_files_long |>
-    dplyr::filter(Weight != 0 & Weight<100)
+    dplyr::mutate(Weight =
+                      dplyr::case_when(
+                          Weight>100~
+                              Weight/10,
+                          .default = Weight
+                          )
+                      ) |>
+    dplyr::filter(Weight != 0)
 
 ggplot2::ggplot(data_files_modified,
                 ggplot2::aes(x = Weight, y = Fat))+ggplot2::geom_point()
